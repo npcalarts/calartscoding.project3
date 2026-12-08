@@ -1,0 +1,239 @@
+.grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1.5rem;
+}
+
+.item-image {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border: 2px solid white;
+}
+
+.item-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scale(1.04);
+}
+
+.overlay {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 105, 180, 0.5);
+	color: white;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.hover-pink a:hover .overlay {
+	opacity: 1;
+}
+
+body {
+	padding: 2rem;
+}
+
+h1 {
+	font-size: 3rem;
+	margin-bottom: 2rem;
+}
+
+.item-title {
+	margin-top: 0.6rem;
+}
+body {
+	padding: 2rem;
+	font-family: "degular-mono", monospace;
+	background: black;
+	color: white;
+}
+.title {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 1rem;
+	width: max-content;
+	padding: 1rem;
+	margin-bottom: 2rem;
+	background-color: black;
+	background-image: radial-gradient(circle, white 1px, transparent 1.5px);
+	background-size: 4px 4px;
+}
+
+.title span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 4rem;
+	height: 7rem;
+	background: black;
+	color: white;
+	font-size: 2rem;
+	font-weight: 300;
+}
+
+.title .space {
+	background: transparent;
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+	html,
+	body {
+		background: #d9d9d9;
+		color: black;
+	}
+
+	.title span {
+		width: 3rem;
+		height: 5rem;
+		font-size: 1.5rem;
+	}
+
+	.grid {
+		grid-template-columns: none;
+		grid-auto-flow: column;
+		grid-auto-columns: 75%;
+		gap: 2rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding-bottom: 1.5rem;
+	}
+
+	.item {
+		scroll-snap-align: center;
+	}
+
+	.item-image {
+		border-color: black;
+	}
+
+	.item-title {
+		font-size: 1.5rem;
+	}
+}
+@media (max-width: 599px) {/* ...your other small-screen rules stay here... */
+
+	.face {
+		display: block;
+		position: fixed;
+		top: 1rem;
+		right: 1rem;
+		z-index: 10;
+		padding: 0.4rem 0.6rem;
+		background: black;
+		pointer-events: none;
+	}
+	body {
+		padding: 0;
+	}
+
+	.title {
+		margin-bottom: 0;
+		gap: 0.4rem;
+		padding: 0.6rem;
+	}
+
+	.title span {
+		width: 2.2rem;
+		height: 3.5rem;
+		font-size: 1.2rem;
+	}
+
+	.grid {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.item a {
+		position: relative;
+		display: block;
+	}
+
+	.item-image {
+		aspect-ratio: 3 / 4;
+		border: 0;
+	}
+
+	.item-title {
+		position: absolute;
+		left: 1rem;
+		bottom: 1rem;
+		margin: 0;
+		padding: 0.4rem 0.8rem;
+		background: transparent;
+		color: white;
+		font-size: 1.1rem;
+	}
+	/* Pink rooms: overlay appears when the room is on screen */
+.hover-pink.in-view .overlay {
+	opacity: 1;
+}
+
+/* Shake rooms: a short burst of shaking when the room arrives */
+@media (prefers-reduced-motion: no-preference) {
+	.hover-shake.in-view .item-image {
+		animation: shake 0.15s linear 6;
+	}
+}
+
+/* Angry brows while a shaking room is on screen */
+body:has(.hover-shake.in-view) .face .brows {
+	visibility: visible;
+}
+}
+.page-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 2rem;
+	margin-bottom: 2rem;
+}
+
+.page-header .title {
+	margin-bottom: 0;
+}
+
+.face {
+	
+	font-family: inherit;
+	font-size: 0.83rem;
+	line-height: 1.1;
+	letter-spacing: 0.15em;
+	
+}
+
+/* Normal: brows hidden, but they still take up space so nothing jumps */
+.face .brows {
+	display: inline-block;
+	visibility: hidden;
+}
+
+/* Angry: show the brows while a shaking room is hovered */
+body:has(.hover-shake a:hover) .face .brows {
+	visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.hover-shake a:hover .item-image {
+		animation: shake 0.15s linear infinite;
+	}
+}
+@keyframes shake {
+	0%   { transform: translate(0, 0); }
+	20%  { transform: translate(-3px, 2px); }
+	40%  { transform: translate(3px, -2px); }
+	60%  { transform: translate(-2px, -3px); }
+	80%  { transform: translate(2px, 3px); }
+	100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hover-shake a:hover .item-image {
+		animation: shake 0.15s linear infinite;
+	}
+}
